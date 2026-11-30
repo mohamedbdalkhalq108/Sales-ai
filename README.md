@@ -1,6 +1,16 @@
-# Sales AI
+# Sales AI — مساعد التسويق الذكي
 
-واجهة عربية أولية لمساعد التسويق الذكي مبنية على Next.js وSupabase.
+واجهة عربية RTL لإدارة المحتوى التسويقي والحملات والمنشورات.
+
+## التقنيات
+- Next.js 15 وReact 19 وTypeScript
+- Supabase Auth وPostgreSQL وRLS
+- تكاملات Meta وTikTok تضاف عبر واجهاتها الرسمية بعد الموافقات.
 
 ## التشغيل
-انسخ `.env.example` إلى `.env.local` ثم أضف مفاتيح Supabase، وبعدها شغّل `npm install` و`npm run dev`.
+1. Node.js 20+
+2. npm install
+3. انسخ .env.example إلى .env.local وأضف مفاتيح Supabase.
+4. npm run dev
+
+ملاحظة: توليد المحتوى في الواجهة نموذج تجريبي، والجدولة والنشر الفعلي يتطلبان خدمة خلفية ومفاتيح وموافقات المنصات. لا تضع مفاتيح الخادم السرية في متغيرات NEXT_PUBLIC.
