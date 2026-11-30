@@ -1,16 +1,22 @@
 # Sales AI — مساعد التسويق الذكي
 
-واجهة عربية RTL لإدارة المحتوى التسويقي والحملات والمنشورات.
+لوحة عربية RTL لإدارة التسويق وإنشاء المحتوى باستخدام Google Gemini.
 
 ## التقنيات
 - Next.js 15 وReact 19 وTypeScript
-- Supabase Auth وPostgreSQL وRLS
-- تكاملات Meta وTikTok تضاف عبر واجهاتها الرسمية بعد الموافقات.
+- Supabase (قاعدة البيانات والمصادقة)
+- Google Gemini API عبر مسار خادمي آمن
 
 ## التشغيل
-1. Node.js 20+
-2. npm install
-3. انسخ .env.example إلى .env.local وأضف مفاتيح Supabase.
-4. npm run dev
+1. استخدم Node.js 20 أو أحدث.
+2. نفّذ `npm install` ثم `npm run dev`.
+3. انسخ `.env.example` إلى `.env.local`.
+4. أضف رابط Supabase ومفتاحه العام و `GEMINI_API_KEY` في `.env.local`.
 
-ملاحظة: توليد المحتوى في الواجهة نموذج تجريبي، والجدولة والنشر الفعلي يتطلبان خدمة خلفية ومفاتيح وموافقات المنصات. لا تضع مفاتيح الخادم السرية في متغيرات NEXT_PUBLIC.
+## متغيرات البيئة
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `GEMINI_API_KEY` — مفتاح Gemini، يُقرأ على الخادم فقط ولا يوضع في متغير NEXT_PUBLIC.
+
+## ملاحظة
+إنشاء المحتوى عبر Gemini يعمل من المسار `/api/generate-content`. ربط الحسابات والنشر والجدولة الفعلية عبر Meta وTikTok ما زال يحتاج إعداد التطبيقات الرسمية والصلاحيات وخدمة جدولة خادمية.
