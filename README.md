@@ -1,22 +1,26 @@
 # Sales AI — مساعد التسويق الذكي
 
-لوحة عربية RTL لإدارة التسويق وإنشاء المحتوى باستخدام Google Gemini.
+لوحة عربية RTL لإدارة التسويق وإنشاء المحتوى باستخدام Google Gemini وSupabase.
 
 ## التقنيات
 - Next.js 15 وReact 19 وTypeScript
-- Supabase (قاعدة البيانات والمصادقة)
+- Supabase للمصادقة وقاعدة البيانات
 - Google Gemini API عبر مسار خادمي آمن
 
 ## التشغيل
 1. استخدم Node.js 20 أو أحدث.
 2. نفّذ `npm install` ثم `npm run dev`.
-3. انسخ `.env.example` إلى `.env.local`.
-4. أضف رابط Supabase ومفتاحه العام و `GEMINI_API_KEY` في `.env.local`.
+3. أضف متغيرات البيئة التالية في بيئة التشغيل أو Google AI Studio.
 
 ## متغيرات البيئة
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `GEMINI_API_KEY` — مفتاح Gemini، يُقرأ على الخادم فقط ولا يوضع في متغير NEXT_PUBLIC.
+- `SUPABASE_URL` — رابط مشروع Supabase.
+- `SUPABASE_PUBLISHABLE_KEY` — مفتاح Supabase publishable الذي يبدأ عادةً بـ `sb_publishable_`.
+- `GEMINI_API_KEY` — مفتاح Gemini، يُقرأ على الخادم فقط.
 
-## ملاحظة
-إنشاء المحتوى عبر Gemini يعمل من المسار `/api/generate-content`. ربط الحسابات والنشر والجدولة الفعلية عبر Meta وTikTok ما زال يحتاج إعداد التطبيقات الرسمية والصلاحيات وخدمة جدولة خادمية.
+لا تضع مفتاح `service_role` أو أي مفتاح سري في الواجهة الأمامية. يقوم `next.config.ts` بتمرير رابط Supabase والمفتاح العام إلى متغيرات المتصفح المطلوبة وقت البناء.
+
+## الوضع الحالي والمهام المتبقية
+- تسجيل الدخول وإنشاء الحساب عبر Supabase Auth.
+- إنشاء محتوى عربي باستخدام Gemini وحفظه كمسودة في `marketing_posts`.
+- لوحة البيانات تقرأ المنشورات من قاعدة البيانات الفعلية.
+- ربط حسابات Meta وTikTok والنشر التلقائي والجدولة الفعلية تتطلب إعداد تطبيقات المنصات الرسمية، OAuth، وصلاحيات النشر، ومهمة مجدولة خادمية. لا تعرض الواجهة هذه الوظائف كأنها متصلة قبل إكمال إعدادها.
